@@ -1,10 +1,10 @@
 ## 📦 Project Structure
 
-CareerLens/
-├── client/ # React frontend
-├── server/ # Node.js + Express backend
-├── package.json # Root package (runs client + server together)
-└── .env.example # Environment variable template
+CareerLens/  
+├── client/ # React frontend  
+├── server/ # Node.js + Express backend  
+├── package.json # Root package (runs client + server together)  
+└── .env.example # Environment variable template  
 
 
 ---
