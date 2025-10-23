@@ -42,4 +42,22 @@ PORT=5000
 
 cd ..
 npm run dev
+```
+### 1. Running the React App
 
+```bash
+
+Make sure you are in your root folder.
+
+When you run:
+ls
+
+You should see folders like client, server, README, etc
+
+Make sure your dependencies are installed (only the first time)
+
+Run:
+
+npm run dev
+
+And the react app should open on your browser!
