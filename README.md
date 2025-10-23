@@ -33,12 +33,6 @@ npm install
 cd ../client
 npm install
 cd ../server
-cp .env.example .env
-
-Then open .env and fill in your local MongoDB connection string and port:
-
-MONGO_URI=your_mongodb_connection_string
-PORT=5000
 
 cd ..
 npm run dev
