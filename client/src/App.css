@@ -1,0 +1,75 @@
+/* General layout */
+.app-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  background-color: #f7f9fc;
+}
+
+/* Header */
+.app-header {
+  background-color: #2d3748;
+  color: #ffffff;
+  padding: 1rem 2rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Main layout */
+.main-container {
+  display: flex;
+  flex: 1;
+}
+
+/* Sidebar styling */
+.sidebar {
+  width: 220px;
+  background-color: #1a202c;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-btn {
+  background: none;
+  border: none;
+  color: #e2e8f0;
+  text-align: left;
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.sidebar-btn:hover {
+  background-color: #2d3748;
+  color: #ffffff;
+}
+
+.sidebar-btn.active {
+  background-color: #4a5568;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Content area */
+.content-box {
+  flex: 1;
+  padding: 2rem;
+}
+
+.placeholder {
+  margin-top: 1rem;
+  background-color: #edf2f7;
+  border: 2px dashed #cbd5e0;
+  border-radius: 8px;
+  padding: 3rem;
+  text-align: center;
+  color: #4a5568;
+  font-size: 1.1rem;
+}

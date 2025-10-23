@@ -1,1 +1,12 @@
-console.log('React app running');
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./styles.css"; // global styles
+import "./App.css";    // app-specific styles
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
