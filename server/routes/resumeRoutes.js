@@ -2,8 +2,8 @@ const express = require('express');
 const router = express.Router();
 const resumeController = require('../controllers/resumeController.js');
 
-router.get('/', resumeController.getAllResumes);
+//router.get('/', resumeController.getAllResumes);
 
-router.post('/', resumeController.addResume);
+//router.post('/', resumeController.addResume);
 
-module.export = router;
+module.exports = router;

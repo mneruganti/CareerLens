@@ -1,5 +1,7 @@
 const Resume = require('../models/Resume.js');
 
+const extract = {};
+
 extract.addResume = async (req, res) => {
     try {
         const {name, email, uniqueID} = req.body;
