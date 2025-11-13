@@ -10,22 +10,20 @@ html,
 body {
   height: 100%;
   width: 100%;
-  background-color: #f7f9fc;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  color: #2d3748;
+  background-color: #ffffff;
+  font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #1a202c;
 }
 
-/* Make scrollbars subtle */
+/* Subtle scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #edf2f7;
+  background: #f0fdf4;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e0;
+  background: #80ed99;
   border-radius: 4px;
 }
 
