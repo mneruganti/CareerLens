@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import axios from "axios";
-import 'bootstrap-icons/font/bootstrap-icons.css';
-import 'bootstrap/dist/css/bootstrap.min.css';
-
+import "bootstrap-icons/font/bootstrap-icons.css";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./ProfileAndResume.css"; // ✅ new CSS file
 
 export default function ProfileAndResume() {
   const [file, setFile] = useState(null);
-  const [status, setStatus] = useState("idle"); // 'idle' | 'uploading' | 'success' | 'error'
+  const [status, setStatus] = useState("idle");
   const [uploadProgress, setUploadProgress] = useState(0);
 
   const handleFileChange = (event) => {
@@ -27,95 +27,85 @@ export default function ProfileAndResume() {
     formData.append("file", file);
 
     try {
-      await axios.post("https://httpbin.org/post", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-        onUploadProgress: (progressEvent) => {
-          const progress = progressEvent.total
-            ? Math.round((progressEvent.loaded * 100) / progressEvent.total)
-            : 0;
-          setUploadProgress(progress);
-        },
-      });
+      // Simulate upload progress gradually
+      for (let i = 0; i <= 100; i += 10) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        setUploadProgress(i);
+      }
 
+      // Simulate success
       setStatus("success");
-      setUploadProgress(100);
-    } catch {
+    }
+    catch {
       setStatus("error");
       setUploadProgress(0);
     }
+
   }
 
   return (
-    <div className="container mt-4 p-4 border rounded shadow-sm" style={{ maxWidth: "500px" }}>
-      <h1 className="text-center p-3">Upload Your Resume</h1>
+    <div className="resume-wrapper">
+      <div className="resume-card">
+        <h1 className="resume-title">
+          <i className="bi bi-file-earmark-person-fill me-2"></i>
+          Upload Your Resume
+        </h1>
 
-      {/* File input group */}
-      <div className="input-group mb-3">
-        <input
-          type="file"
-          className="form-control"
-          id="inputGroupFile"
-          onChange={handleFileChange}
-        />
-        <button
-          className="btn btn-primary"
-          type="button"
-          onClick={handleFileUpload}
-          disabled={!file || status === "uploading"}
-        >
-          Upload
-        </button>
-      </div>
-
-      {/* File details */}
-      {file && (
-        <div className="mb-3 small text-muted">
-          <p className="mb-1">File name: {file.name}</p>
-          <p className="mb-1">Size: {(file.size / 1024).toFixed(2)} KB</p>
-          <p className="mb-0">Type: {file.type}</p>
-        </div>
-      )}
-
-      {/* Progress bar */}
-      {status === "uploading" && (
-        <div className="container mt-5">
-             <h4>Upload Progress: {uploadProgress}%</h4>
-             <div className="progress" style={{ height: "20px" }}>
-               <div
-                 className="progress-bar bg-success progress-bar-striped progress-bar-animated"
-                 role="progressbar"
-                 style={{ width: `${uploadProgress}%` }}
-                 aria-valuenow={uploadProgress}
-                 aria-valuemin="0"
-                 aria-valuemax="100"
-               ></div>
-             </div>
-           </div>
-      )}
-
-      {/* Status messages */}
-      {status === "success" && (
-        <div className="alert alert-success d-flex align-items-center" role="alert">
-          <i
-            className="bi bi-check-circle-fill flex-shrink-0 me-2 text-success"
-            role="img"
-            aria-label="Success:"
-            style={{ fontSize: "1.5rem"}}
+        <div className="upload-box">
+          <div className="input-group">
+            <input
+              type="file"
+              className="form-control custom-file-input"
+              id="inputGroupFile"
+              onChange={handleFileChange}
+            />
+            <button
+              className="upload-btn"
+              type="button"
+              onClick={handleFileUpload}
+              disabled={!file || status === "uploading"}
             >
-          </i>
-          <div>
-          File uploaded successfully!
+              🚀 Upload
+            </button>
           </div>
         </div>
-      )}
 
-      {status === "error" && (
-        <div className="alert alert-danger py-2">
-        Upload failed. Please try again.
-        </div>
-      )}
+        {/* File details */}
+        {file && (
+          <div className="file-details">
+            <p><strong>📄 File name:</strong> {file.name}</p>
+            <p><strong>💾 Size:</strong> {(file.size / 1024).toFixed(2)} KB</p>
+            <p><strong>📑 Type:</strong> {file.type}</p>
+          </div>
+        )}
+
+        {/* Upload progress */}
+        {status === "uploading" && (
+          <div className="progress-container">
+            <p>Uploading... {uploadProgress}%</p>
+            <div className="progress">
+              <div
+                className="progress-bar"
+                style={{ width: `${uploadProgress}%` }}
+              ></div>
+            </div>
+          </div>
+        )}
+
+        {/* Status messages */}
+        {status === "success" && (
+          <div className="alert success-alert">
+            <i className="bi bi-check-circle-fill me-2"></i>
+            File uploaded successfully!
+          </div>
+        )}
+        {status === "error" && (
+          <div className="alert error-alert">
+            <i className="bi bi-exclamation-triangle-fill me-2"></i>
+            Upload failed. Please try again.
+          </div>
+        )}
+      </div>
     </div>
   );
 }

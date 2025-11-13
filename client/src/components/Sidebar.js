@@ -1,17 +1,23 @@
 import React from "react";
 
 const Sidebar = ({ activeTab, setActiveTab }) => {
-  const tabs = ["Dashboard", "Profile and Resume", "Job Matches", "Skill Gap"];
+  const tabs = [
+    { name: "Dashboard", emoji: "📊" },
+    { name: "Profile and Resume", emoji: "👤" },
+    { name: "Job Matches", emoji: "💼" },
+    { name: "Skill Gap", emoji: "🧩" },
+  ];
 
   return (
     <div className="sidebar">
       {tabs.map((tab) => (
         <button
-          key={tab}
-          className={`sidebar-btn ${activeTab === tab ? "active" : ""}`}
-          onClick={() => setActiveTab(tab)}
+          key={tab.name}
+          className={`sidebar-btn ${activeTab === tab.name ? "active" : ""}`}
+          onClick={() => setActiveTab(tab.name)}
         >
-          {tab}
+          <span className="emoji">{tab.emoji}</span>
+          {tab.name}
         </button>
       ))}
     </div>

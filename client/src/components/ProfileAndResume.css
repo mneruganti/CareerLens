@@ -1,0 +1,106 @@
+/* === Profile and Resume Page Styling === */
+
+.resume-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background: linear-gradient(180deg, #e6fffa 0%, #ffffff 100%);
+  padding: 2rem;
+}
+
+.resume-card {
+  width: 100%;
+  max-width: 600px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 128, 128, 0.1);
+  padding: 2.5rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.resume-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 128, 128, 0.15);
+}
+
+.resume-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0077b6;
+  margin-bottom: 1.5rem;
+}
+
+.upload-box {
+  margin-bottom: 1.5rem;
+}
+
+.custom-file-input {
+  border: 2px solid #b2f2bb;
+  border-radius: 8px 0 0 8px;
+  background-color: #f8fffb;
+}
+
+.upload-btn {
+  border: none;
+  background: linear-gradient(90deg, #00bfa6, #0096c7);
+  color: #ffffff;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-weight: 600;
+}
+
+.upload-btn:hover {
+  background: linear-gradient(90deg, #0096c7, #00bfa6);
+  transform: translateY(-2px);
+}
+
+.file-details {
+  background: #f1fef6;
+  border-left: 5px solid #80ed99;
+  padding: 1rem;
+  border-radius: 10px;
+  text-align: left;
+  margin: 1rem 0;
+  color: #073b4c;
+}
+
+.progress-container {
+  margin-top: 1.5rem;
+}
+
+.progress {
+  background-color: #d8f3dc;
+  border-radius: 20px;
+  height: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #80ed99, #00bfa6);
+  transition: width 0.4s ease;
+}
+
+.alert {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-alert {
+  background-color: #d8f3dc;
+  color: #1b4332;
+}
+
+.error-alert {
+  background-color: #ffe5ec;
+  color: #9d0208;
+}
