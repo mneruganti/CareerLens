@@ -17,31 +17,33 @@ export default function ProfileAndResume() {
     }
   };
 
-  async function handleFileUpload() {
-    if (!file) return;
+async function handleFileUpload() {
+  if (!file) return;
 
-    setStatus("uploading");
-    setUploadProgress(0);
+  setStatus("uploading");
 
-    const formData = new FormData();
-    formData.append("file", file);
+  const formData = new FormData();
+  formData.append("file", file);
 
-    try {
-      // Simulate upload progress gradually
-      for (let i = 0; i <= 100; i += 10) {
-        await new Promise((resolve) => setTimeout(resolve, 100));
-        setUploadProgress(i);
+  try {
+    const res = await axios.post(
+      "http://localhost:5000/api/parse-resume",
+      formData,
+      {
+        headers: { "Content-Type": "multipart/form-data" },
+        onUploadProgress: (e) =>
+          setUploadProgress(Math.round((e.loaded * 100) / e.total)),
       }
+    );
 
-      // Simulate success
-      setStatus("success");
-    }
-    catch {
-      setStatus("error");
-      setUploadProgress(0);
-    }
+    console.log("Parsed resume:", res.data);
 
+    setStatus("success");
+  } catch (err) {
+    setStatus("error");
   }
+}
+
 
   return (
     <div className="resume-wrapper">

@@ -14,6 +14,8 @@ mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log('MongoAtlas connected'))
 .catch((err) => console.log('MongoAtlas connection error:', err));
 
+const resumeParseRoute = require("./routes/resumeParseRoute");
+app.use("/api", resumeParseRoute);
 
 const PORT = process.env.PORT;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
