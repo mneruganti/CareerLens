@@ -1,0 +1,65 @@
+.job-list {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.job-list h2 {
+    font-size: 1.8rem;
+    color: #0077b6;
+    margin-bottom: 1.5rem;
+}
+
+.job-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    background: #ffffff;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 4px solid #00bfa6;
+}
+
+.job-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 123, 182, 0.15);
+}
+
+.job-card h3 {
+    color: #0077b6;
+    margin-bottom: 0.8rem;
+    font-size: 1.3rem;
+}
+
+.job-card p {
+    margin: 0.5rem 0;
+    color: #4a5568;
+}
+
+.job-card p strong {
+    color: #2d3748;
+}
+
+.job-description {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e0e0e0;
+    color: #718096;
+    line-height: 1.5;
+}
+
+.job-card a {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.6rem 1.5rem;
+    background: linear-gradient(90deg, #00bfa6, #0096c7);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.job-card a:hover {
+    transform: translateY(-2px);
+}
